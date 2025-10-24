@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huawei Cloud Tech Recommender</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Huawei Cloud Tech Recommender</h1>
+            <p>Projeniz için en uygun Huawei Cloud teknolojilerini keşfedin</p>
+        </header>
+
+        <div class="main-content">
+            <!-- PDF Upload Section -->
+            <section class="upload-section">
+                <h2>📄 1. PDF Yükle</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="pdfInput" accept=".pdf" style="display: none;">
+                    <div class="upload-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>PDF dosyasını buraya sürükleyin veya tıklayın</p>
+                        <span class="file-info">Huawei Cloud teknolojileri PDF'i</span>
+                    </div>
+                </div>
+                <div id="uploadStatus" class="status-message"></div>
+            </section>
+
+            <!-- Query Section -->
+            <section class="query-section">
+                <h2>💡 2. Projenizi Tanımlayın</h2>
+                <div class="query-box">
+                    <textarea 
+                        id="queryInput" 
+                        placeholder="Örnek: E-ticaret platformu için yüksek performanslı, ölçeklenebilir bir altyapı kuruyorum. Ödeme sistemi, ürün kataloğu, kullanıcı yönetimi ve real-time bildirimler olacak..."
+                        rows="4"
+                    ></textarea>
+                    <button id="submitQuery" class="btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        Teknoloji Öner
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>📊 3. Önerilen Teknolojiler ve Mimari</h2>
+                
+                <!-- Explanation -->
+                <div class="explanation-box" id="explanation"></div>
+
+                <!-- Diagram -->
+                <div class="diagram-container">
+                    <h3>Mimari Diyagram</h3>
+                    <div id="network"></div>
+                </div>
+
+                <!-- Technologies List -->
+                <div class="tech-list-container">
+                    <h3>Teknoloji Detayları</h3>
+                    <div id="techList"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>İşleniyor...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
